@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>T-Shirt Business Launch Dashboard</title>
+<meta name="claude:search" content="An interactive launch checklist dashboard for starting an ecommerce custom T-shirt business. Tasks are grouped into phases covering setup, legal, store build, paid media and organic social, with progress tracking, filters and custom tasks. Similar to a startup launch tracker or project checklist.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#242426;--card:#2e2e31;--text:#f2efe9;--muted:#a5a3aa;--line:#3d3d41;--accent:#D9387A;--accent2:#2AB7CA;--gold:#F4B41A;--track:#3b3b3f;--shadow:0 10px 30px rgba(0,0,0,.28);--glow1:rgba(217,56,122,.20);--glow2:rgba(42,183,202,.15)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f3f0ea;--card:#fff;--text:#242426;--muted:#6c6a70;--line:#e0dcd4;--accent2:#1f9aab;--gold:#d99a0a;--track:#e6e2da;--shadow:0 8px 24px rgba(36,36,38,.08);--glow1:rgba(217,56,122,.12);--glow2:rgba(42,183,202,.12)}}
+:root[data-theme="light"]{--bg:#f3f0ea;--card:#fff;--text:#242426;--muted:#6c6a70;--line:#e0dcd4;--accent2:#1f9aab;--gold:#d99a0a;--track:#e6e2da;--shadow:0 8px 24px rgba(36,36,38,.08);--glow1:rgba(217,56,122,.12);--glow2:rgba(42,183,202,.12)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--text);font:16px/1.5 "Space Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+background:radial-gradient(800px 420px at 90% -5%,var(--glow1),transparent 70%),radial-gradient(700px 420px at -10% 5%,var(--glow2),transparent 70%),var(--bg)}
+main{max-width:880px;margin:0 auto;padding:36px 18px 64px}
+h1{font-size:clamp(1.9rem,6vw,2.9rem);line-height:1.05;letter-spacing:-.03em;margin:0 0 24px;font-weight:700;
+color:var(--accent2)}
+.sub{color:var(--muted);margin:0;font-size:.92rem}
+.hero{position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px 22px 20px;display:grid;gap:16px;box-shadow:var(--shadow);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--accent2)}
+.big{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.big b{font-size:3.4rem;line-height:1;letter-spacing:-.04em;color:var(--gold)}
+.bar{height:12px;background:var(--track);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--gold));border-radius:99px;transition:width .4s ease}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:var(--bg);border-radius:14px;padding:12px 8px;text-align:center;border-top:3px solid var(--accent)}
+.stat:nth-child(2){border-color:var(--accent2)}.stat:nth-child(3){border-color:var(--gold)}
+.stat b{display:block;font-size:1.4rem;letter-spacing:-.02em}.stat span{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 18px}
+button,select,input{font:inherit;color:var(--text)}
+.chip{border:1px solid var(--line);background:var(--card);padding:8px 16px;border-radius:99px;cursor:pointer;font-size:.86rem;transition:all .15s}
+.chip:hover{border-color:var(--accent)}
+.chip.on{background:var(--accent);color:#fff;border-color:var(--accent);box-shadow:0 4px 14px var(--glow1)}
+.phase{--c:var(--accent);background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c);border-radius:18px;margin-bottom:14px;overflow:hidden;box-shadow:var(--shadow)}
+.phase:nth-child(3n+2){--c:var(--accent2)}.phase:nth-child(3n){--c:var(--gold)}
+.ph{display:flex;align-items:center;gap:10px;padding:16px 18px;cursor:pointer;width:100%;background:none;border:0;text-align:left}
+.ph h2{font-size:1.02rem;margin:0;flex:1;letter-spacing:-.01em}
+.ph small{color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.mini{height:3px;background:var(--track)}.mini i{display:block;height:100%;background:var(--c);transition:width .4s ease}
+ul{list-style:none;margin:0;padding:6px 10px 12px}
+li{display:flex;gap:12px;align-items:flex-start;padding:10px;border-radius:12px;transition:background .12s}
+li:hover{background:var(--bg)}
+li input[type=checkbox]{appearance:none;-webkit-appearance:none;width:22px;height:22px;margin:1px 0 0;border:2px solid var(--line);border-radius:7px;background:var(--bg);cursor:pointer;flex:none;transition:all .15s}
+li input[type=checkbox]:hover{border-color:var(--c,var(--accent))}
+li input[type=checkbox]:checked{background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/80% no-repeat;border-color:var(--accent)}
+li label{flex:1;cursor:pointer}
+li.done label{text-decoration:line-through;color:var(--muted);opacity:.7}
+.tag{font-size:.62rem;text-transform:uppercase;letter-spacing:.08em;padding:3px 9px;border-radius:99px;color:var(--accent2);border:1px solid var(--accent2);white-space:nowrap;margin-top:2px}
+.tag.d{color:var(--gold);border-color:var(--gold)}
+.x{background:none;border:0;color:var(--muted);cursor:pointer;font-size:1.2rem;padding:0 4px}
+.x:hover{color:var(--accent)}
+.add{display:flex;gap:8px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:22px;box-shadow:var(--shadow)}
+.add input,.add select{border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 12px}
+.add input{flex:1;min-width:180px}
+.add input:focus,.add select:focus{outline:2px solid var(--accent2);outline-offset:1px}
+.add button{background:var(--accent);color:#fff;border:0;border-radius:12px;padding:10px 20px;cursor:pointer;font-weight:600}
+.add button:hover{filter:brightness(1.1)}
+.foot{text-align:center;margin-top:24px}
+.foot button{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:.85rem}
+.hide{display:none}
+@media (max-width:520px){.big b{font-size:2.8rem}.ph{padding:14px}.tag{display:none}}
+</style>
+
+</head>
+<body>
+<main>
+<h1>T-Shirt Business Launch Dashboard</h1>
+
+<section class="hero">
+  <div class="big"><b id="pct">0%</b><span id="count" class="sub" style="margin:0"></span></div>
+  <div class="bar"><i id="barfill" style="width:0"></i></div>
+  <div class="stats">
+    <div class="stat"><b id="sB">0/0</b><span>Before launch</span></div>
+    <div class="stat"><b id="sD">0/0</b><span>Launch &amp; after</span></div>
+    <div class="stat"><b id="sL">0</b><span>Tasks left</span></div>
+  </div>
+</section>
+
+<div class="tools" id="filters">
+  <button class="chip on" data-f="all">All</button>
+  <button class="chip" data-f="B">Before launch</button>
+  <button class="chip" data-f="D">Launch &amp; after</button>
+  <button class="chip" data-f="open">Not done</button>
+</div>
+
+<div id="phases"></div>
+
+<div class="add">
+  <input id="newText" placeholder="Add your own task…" maxlength="120">
+  <select id="newPhase"></select>
+  <select id="newWhen"><option value="B">Before launch</option><option value="D">Launch &amp; after</option></select>
+  <button id="addBtn">Add</button>
+</div>
+<div class="foot"><button id="reset">Reset all progress</button></div>
+</main>
+
+<script>
+var PHASES=["1. Foundations","2. Production Method & Equipment","3. Workspace & Setup","4. Blanks & Materials Sourcing","5. Brand & Print-Ready Designs","6. Testing & Quality Control","7. Legal, Tax & Finance","8. Build the Store","9. Tracking & Analytics","10. Pre-launch Marketing","11. Paid Media","12. Organic Social","13. Fulfilment & Order Workflow","14. Optimise & Scale"];
+var T=[
+[0,"Define your niche and target customer (who, where, what they care about)","B"],
+[0,"Research competitors: pricing, designs, delivery times, ads (Meta Ad Library)","B"],
+[0,"Validate demand with mockups: polls, waitlist or a small ad test before buying kit","B"],
+[0,"Set a realistic capacity target (shirts per week) and the lead time you can promise","B"],
+[0,"Write a business plan with an equipment, materials and workspace start-up budget","B"],
+[0,"Choose a business name; check domain and social handle availability","B"],
+[1,"Compare methods (DTG, DTF, screen print, heat-press vinyl) on set-up cost, cost per shirt, quality and volume","B"],
+[1,"Pick a primary method that fits your designs (colours, detail, fabrics) and expected order volume","B"],
+[1,"Shortlist equipment (printer, heat press, curing/dryer, pretreat, cutter) and get quotes","B"],
+[1,"Buy or lease equipment; check warranty, support and running costs (ink, film, powder, maintenance)","B"],
+[1,"Set up design/RIP software and colour management (ICC profiles) for consistent colour","B"],
+[1,"Line up a backup: a trade printer for overflow or breakdowns","B"],
+[2,"Choose your space; check lease, home insurance and any permissions for running a workshop","B"],
+[2,"Plan the layout as a one-way flow: blanks → pretreat → print → cure → QC → pack","B"],
+[2,"Sort power, ventilation/extraction and temperature/humidity control","B"],
+[2,"Install shelving for blanks, consumables and finished stock (label by size/colour)","B"],
+[2,"Build a packing station: scales, label printer, mailers, tape, inserts","B"],
+[2,"Safety: fire extinguisher, first aid, PPE, ink safety data sheets, chemical and waste disposal","B"],
+[3,"Choose blank brands suited to your print method (fabric, weight, fit, colour range)","B"],
+[3,"Order sample blanks and test each with your process","B"],
+[3,"Compare wholesalers: MOQs, price breaks, delivery times and stock reliability","B"],
+[3,"Lock your size range, colours and fit; set a launch stock list","B"],
+[3,"Set minimum stock levels and reorder points; line up a backup supplier per blank","B"],
+[3,"Order neck labels, care labels, hang tags and consumables (film, powder, pretreat, cleaning)","B"],
+[3,"Work out landed cost per blank (price + delivery + duties + wastage)","B"],
+[4,"Create logo, brand colours, fonts and tone of voice","B"],
+[4,"Finish your first collection as print-ready artwork (resolution, file format, colour limits, placement)","B"],
+[4,"Create placement templates per size so every print is positioned consistently","B"],
+[4,"Check you own the rights to all images, slogans and fonts; trademark search","B"],
+[4,"Photograph real printed samples; add lifestyle and detail shots","B"],
+[4,"Design packaging, thank-you card and care instructions","B"],
+[5,"Run test prints on every blank colour and size you'll sell","B"],
+[5,"Wash and wear tests (multiple washes): check cracking, fading, stretch and feel","B"],
+[5,"Record a settings 'recipe book' per fabric: temp, time, pressure, ink/film, curing","B"],
+[5,"Write a QC checklist and reject standards (misprints, alignment, stains, loose threads)","B"],
+[5,"Time the process per shirt and measure waste rate to build into your costs","B"],
+[5,"Make a small stock batch for photos, samples and launch day","B"],
+[6,"Register the business and any licences","B"],
+[6,"Register for sales tax / VAT where required","B"],
+[6,"Open a business bank account and payment processor","B"],
+[6,"Insurance: product liability, equipment, stock and premises","B"],
+[6,"Complete a workshop risk assessment and keep ink/chemical safety records","B"],
+[6,"Check textile labelling, care label and product safety rules for the markets you sell in","B"],
+[6,"Write Terms, Privacy, Returns (including made-to-order rules) and Shipping policies","B"],
+[6,"Calculate true unit cost: blank, ink, labour, packaging, shipping, fees, equipment wear, waste","B"],
+[6,"Set retail prices, bundles and discounts with target margin; set up bookkeeping","B"],
+[7,"Choose a platform (Shopify, WooCommerce, etc.) and buy the domain","B"],
+[7,"Decide: made-to-order vs ready stock; show honest production and delivery times","B"],
+[7,"Install a fast, mobile-friendly theme and build core pages","B"],
+[7,"Upload products with strong titles, descriptions, size guide and photos","B"],
+[7,"Set up stock levels by size/colour so you can't oversell","B"],
+[7,"Set shipping zones, rates and delivery estimates; connect payments","B"],
+[7,"Set up emails: order confirmation, 'in production', dispatched, abandoned cart","B"],
+[7,"Add reviews, trust badges, FAQ and on-page SEO basics (titles, meta, alt text, sitemap)","B"],
+[7,"Place test orders on mobile and desktop","B"],
+[8,"Install Google Analytics 4 and Search Console","B"],
+[8,"Install Meta Pixel + Conversions API, TikTok Pixel and Google Ads tag","B"],
+[8,"Set up conversion events and verify them in each platform's debug tool","B"],
+[8,"Agree UTM naming; build a KPI sheet: revenue, AOV, CAC, ROAS, conversion, defect rate","B"],
+[9,"Set up Instagram, TikTok, Facebook and Pinterest business accounts","B"],
+[9,"Build an email/SMS list with a launch incentive landing page","B"],
+[9,"Plan a content calendar around behind-the-scenes production content; batch 2–3 weeks","B"],
+[9,"Send samples to friends and micro-influencers (only what you can produce on time)","B"],
+[9,"Run a limited pre-order drop to test demand and fund your first batch","B"],
+[10,"Set up Meta Business Manager, ad accounts and billing","B"],
+[10,"Prepare 5–10 creatives per concept: print-process video, UGC, product, lifestyle","B"],
+[10,"Launch Meta prospecting campaign with a small test budget","D"],
+[10,"Launch retargeting for visitors, add-to-carts and engagers","D"],
+[10,"Test Google Shopping/Performance Max and TikTok Ads","D"],
+[10,"Check stock and print queue before raising ad spend: scale to capacity","D"],
+[10,"Review ads daily for two weeks; cut losers, scale winners slowly","D"],
+[11,"Post consistently (3–5x/week) on your priority platforms","D"],
+[11,"Post short-form video of your printing process: satisfying and high-trust","D"],
+[11,"Encourage UGC with a branded hashtag; feature customers","D"],
+[11,"Reply to comments and DMs; engage in niche communities","D"],
+[11,"Start collaborations and affiliate/ambassador codes","D"],
+[12,"Map the order-to-door flow: order → print queue → print → cure → QC → pack → ship","B"],
+[12,"Choose how to schedule production: batch by design/colour vs print each order","B"],
+[12,"Set up an order management/print queue (store tags, sheet or app) with daily pick lists","B"],
+[12,"Choose couriers, compare rates, open accounts and set up label printing","B"],
+[12,"Set order cut-off times, handling time and a dispatch routine","B"],
+[12,"Set a reprint policy for defects and a process for returns and damaged parcels","B"],
+[12,"Dry run: process 10 mock orders end-to-end and time each step","B"],
+[12,"Soft launch to friends/waitlist; fix bottlenecks before going wide","B"],
+[12,"Go live and announce on all channels","D"],
+[12,"Do a weekly stock-take of blanks, consumables and packaging; reorder","D"],
+[12,"Log defects and their causes; fix the root cause","D"],
+[12,"Request reviews and photos 7–14 days after delivery","D"],
+[13,"Review KPIs weekly: ROAS, CAC, conversion, AOV, margin, defect rate, lead time","D"],
+[13,"A/B test creatives, product pages, price points and offers","D"],
+[13,"Cut production time per shirt (batching, templates, layout tweaks)","D"],
+[13,"Negotiate bulk discounts with blank suppliers as volume grows","D"],
+[13,"Schedule equipment maintenance and keep spares of key parts","D"],
+[13,"Set triggers for scaling: second machine, extra help or outsourcing overflow","D"],
+[13,"Add loyalty, email win-back and post-purchase flows","D"],
+[13,"Drop new designs based on what sells; retire what doesn't","D"],
+[13,"Reconcile finances monthly and set aside tax","D"]
+];
+var KEY="tshirt-dash-v2",S={done:{},custom:[],open:{}},F="all";
+function load(){try{var r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function all(){var a=T.map(function(t,i){return{id:"t"+i,p:t[0],x:t[1],w:t[2]}});S.custom.forEach(function(c){a.push(c)});return a}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function render(){
+ var a=all(),box=document.getElementById("phases"),h="";
+ PHASES.forEach(function(name,pi){
+  var items=a.filter(function(t){return t.p===pi}),dn=items.filter(function(t){return S.done[t.id]}).length;
+  var vis=items.filter(function(t){return F==="all"||(F==="open"?!S.done[t.id]:t.w===F)});
+  if(!vis.length&&F!=="all")return;
+  var coll=S.open[pi]===false;
+  h+='<section class="phase"><button class="ph" data-p="'+pi+'"><h2>'+esc(name)+'</h2><small>'+dn+'/'+items.length+' '+(coll?'▸':'▾')+'</small></button><div class="mini"><i style="width:'+(items.length?dn/items.length*100:0)+'%"></i></div>';
+  if(!coll){h+="<ul>";vis.forEach(function(t){
+   h+='<li class="'+(S.done[t.id]?"done":"")+'"><input type="checkbox" id="'+t.id+'" '+(S.done[t.id]?"checked":"")+'><label for="'+t.id+'">'+esc(t.x)+'</label><span class="tag '+(t.w==="D"?"d":"")+'">'+(t.w==="D"?"Launch+":"Before")+'</span>'+(t.c?'<button class="x" data-del="'+t.id+'" title="Delete">×</button>':"")+'</li>'});h+="</ul>"}
+  h+="</section>"});
+ box.innerHTML=h||'<p class="sub">Nothing to show here. 🎉</p>';
+ var tot=a.length,d=a.filter(function(t){return S.done[t.id]}).length,p=Math.round(d/tot*100);
+ var B=a.filter(function(t){return t.w==="B"}),D=a.filter(function(t){return t.w==="D"});
+ function c(l){return l.filter(function(t){return S.done[t.id]}).length}
+ document.getElementById("pct").textContent=p+"%";
+ document.getElementById("count").textContent=d+" of "+tot+" tasks complete";
+ document.getElementById("barfill").style.width=p+"%";
+ document.getElementById("sB").textContent=c(B)+"/"+B.length;
+ document.getElementById("sD").textContent=c(D)+"/"+D.length;
+ document.getElementById("sL").textContent=tot-d}
+document.getElementById("phases").addEventListener("click",function(e){
+ var cb=e.target.closest("input[type=checkbox]");
+ if(cb){S.done[cb.id]=cb.checked;save();render();return}
+ var del=e.target.closest("[data-del]");
+ if(del){var id=del.getAttribute("data-del");S.custom=S.custom.filter(function(t){return t.id!==id});delete S.done[id];save();render();return}
+ var ph=e.target.closest(".ph");
+ if(ph){var i=ph.getAttribute("data-p");S.open[i]=S.open[i]===false;save();render()}});
+document.getElementById("filters").addEventListener("click",function(e){
+ var b=e.target.closest("button");if(!b)return;F=b.getAttribute("data-f");
+ [].forEach.call(this.children,function(x){x.classList.toggle("on",x===b)});render()});
+var sel=document.getElementById("newPhase");
+PHASES.forEach(function(n,i){var o=document.createElement("option");o.value=i;o.textContent=n;sel.appendChild(o)});
+document.getElementById("addBtn").addEventListener("click",function(){
+ var inp=document.getElementById("newText"),v=inp.value.trim();if(!v)return;
+ S.custom.push({id:"c"+Date.now(),p:+sel.value,x:v,w:document.getElementById("newWhen").value,c:1});
+ inp.value="";save();render()});
+document.getElementById("reset").addEventListener("click",function(){
+ if(!this.dataset.sure){this.dataset.sure=1;this.textContent="Tap again to confirm reset";return}
+ S.done={};S.custom=[];S.open={};save();this.dataset.sure="";this.textContent="Reset all progress";render()});
+load();render();
+</script>
+</body>
+</html>
